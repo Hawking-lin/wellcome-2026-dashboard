@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>WELLCOME 2026 业务目标追踪看板</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box}
+body {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f3f4f6;color:#1f2937;padding:24px}
+.container {max-width:1200px;margin:0 auto}
+.header {display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+.header h1 {font-size:24px;font-weight:700}
+.header .meta {font-size:12px;color:#9ca3af}
+.summary-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.summary-card {background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.summary-card .label {font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:.5px}
+.summary-card .value {font-size:28px;font-weight:700;margin:4px 0}
+.summary-card .sub {font-size:12px;color:#9ca3af}
+.cards-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-bottom:24px}
+.card {background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card-header {font-size:14px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.badge {display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:600;background:#eef2ff;color:#4f46e5}
+.metric-row {margin-bottom:14px}
+.metric-label {display:block;font-size:12px;color:#6b7280;margin-bottom:4px}
+.metric-value {display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.metric {flex:1}
+.section-title {font-size:18px;font-weight:700;margin:24px 0 12px}
+.admin-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:24px}
+.admin-item {background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);text-align:center}
+.admin-item .admin-label {font-size:12px;color:#6b7280}
+.admin-item .admin-value {font-size:20px;font-weight:700;margin-top:4px}
+.admin-item .admin-target {font-size:11px;color:#9ca3af}
+.status-dot {display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.tab-bar {display:flex;gap:8px;margin-bottom:16px}
+.tab {padding:6px 16px;border-radius:99px;border:1px solid #d1d5db;background:#fff;color:#6b7280;font-size:13px;cursor:pointer;transition:all .2s}
+.tab.active {background:#4f46e5;color:#fff;border-color:#4f46e5}
+details summary::-webkit-details-marker {display:none}
+details summary::before {content:"▸ ";display:inline-block;width:16px;transition:transform .2s}
+details[open] summary::before {content:"▾ "}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+    <div>
+        <h1>WELLCOME 2026 业务目标追踪看板</h1>
+        <p style="font-size:13px;color:#6b7280;margin-top:4px">数据来源: 2025年WELLCOME项目明细表-0727.xlsx</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+        <div class="meta">更新时间: 2026-07-27 17:25</div>
+        <button onclick="sessionStorage.removeItem('wellcome_auth');window.location.href='login.html'" style="padding:4px 12px;border:1px solid #d1d5db;border-radius:6px;background:#fff;font-size:12px;color:#6b7280;cursor:pointer">退出</button>
+    </div>
+</div>
+
+<!-- 总览卡片 -->
+<div class="summary-grid">
+    <div class="summary-card">
+        <div class="label">业务总收入 (Invoice)</div>
+        <div class="value" style="color:#3b82f6">$158,833</div>
+        <div class="sub">目标 $263,887 · 达成 60.2%</div>
+        <div style="background:#e5e7eb;border-radius:99px;height:8px;width:100%;overflow:hidden"><div style="background:#3b82f6;height:100%;width:60.2%;border-radius:99px;transition:width 0.6s"></div></div>
+    </div>
+    <div class="summary-card">
+        <div class="label">业务毛利 (不含行政)</div>
+        <div class="value" style="color:#10b981">$121,363</div>
+        <div class="sub">目标 $197,508 · 达成 61.4%</div>
+        <div style="background:#e5e7eb;border-radius:99px;height:8px;width:100%;overflow:hidden"><div style="background:#10b981;height:100%;width:61.4%;border-radius:99px;transition:width 0.6s"></div></div>
+    </div>
+    <div class="summary-card">
+        <div class="label">业务利润率</div>
+        <div class="value" style="color:#10b981">76.4%</div>
+        <div class="sub">目标 74.8%</div>
+        <div style="background:#e5e7eb;border-radius:99px;height:8px;width:100%;overflow:hidden"><div style="background:#10b981;height:100%;width:76.4%;border-radius:99px;transition:width 0.6s"></div></div>
+    </div>
+    <div class="summary-card">
+        <div class="label">净利润 (扣行政后)</div>
+        <div class="value" style="font-size:20px">
+            <span style="color:#10b981">$39,288</span>
+            <span style="font-size:12px;color:#9ca3af"> 累计 / </span>
+            <span style="color:#ef4444">$-37,292</span>
+            <span style="font-size:12px;color:#9ca3af"> 全年口径</span>
+        </div>
+        <div class="sub">目标 $38,853 · YTD达成 101.1% · 全年达成 -96.0%</div>
+        <div style="background:#e5e7eb;border-radius:99px;height:8px;width:100%;overflow:hidden"><div style="background:#8b5cf6;height:100%;width:100%;border-radius:99px;transition:width 0.6s"></div></div>
+    </div>
+</div>
+
+<!-- 各业务线 -->
+<h2 class="section-title">业务线进度</h2>
+<div class="tab-bar">
+    <button class="tab active" onclick="switchView('region')">按地区+类型</button>
+    <button class="tab" onclick="switchView('type')">仅按业务类型</button>
+</div>
+
+<div id="view-region" class="cards-grid">
+
+    <div class="card">
+        <div class="card-header"><span class="badge">泰国</span><strong>KOC</strong></div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">项目数量</span>
+                <span class="metric-value">28 / 40</span>
+                <span style="color:#3b82f6;font-size:13px;font-weight:600">70.0%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#3b82f6;height:100%;width:70.0%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">收入 (Invoice)</span>
+                <span class="metric-value">$124,087.00 / $180,000.00</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">68.9%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:68.9%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric" style="display:flex;align-items:center;gap:12px">
+                <span class="metric-label">利润率</span>
+                <span style="font-size:20px;font-weight:700;color:#10b981">76.8%</span>
+                <span style="font-size:12px;color:#9ca3af">目标 75.0%</span>
+            </div>
+        </div>
+        <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-size:13px;color:#6b7280">项目明细 (28个)</summary>
+            <table style="width:100%;font-size:12px;margin-top:8px;border-collapse:collapse">
+                <thead><tr style="color:#9ca3af;text-align:left">
+                    <th>项目名</th><th style="text-align:right">Invoice</th><th style="text-align:right">利润率</th>
+                </tr></thead>
+                <tbody><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="bath and bloom brand 1-4月 UGC种草">bath and bloom brand 1-4月 UGC种草</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">82.9%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="MizuMi UV Bright Body Serum Sunscreen3-4月 UGC种草">MizuMi UV Bright Body Serum Sunscreen3-4月 UGC种草</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">79.6%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="MizuMi面部防晒小红书UGC种草">MizuMi面部防晒小红书UGC种草</td><td style="text-align:right">$5,871.00</td><td style="text-align:right;color:#10b981">84.4%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="malai resort 3-5月 UGC种草">malai resort 3-5月 UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#10b981">80.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="c-vitt小红书4月UGC种草">c-vitt小红书4月UGC种草</td><td style="text-align:right">$5,400.00</td><td style="text-align:right;color:#10b981">78.9%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Beautrium brand美妆 4-6月 UGC种草">Beautrium brand美妆 4-6月 UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#10b981">80.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Lamrim4月UGC种草">Lamrim4月UGC种草</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">83.5%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="南星饭店 4-7月 UGC种草">南星饭店 4-7月 UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#10b981">80.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Talay bangna 26年4-6月UGC种草">Talay bangna 26年4-6月UGC种草</td><td style="text-align:right">$4,500.00</td><td style="text-align:right;color:#10b981">81.3%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="BsaB香氛4月UGC种草">BsaB香氛4月UGC种草</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">79.6%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="the summer coffee 4月UGC种草">the summer coffee 4月UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#10b981">81.8%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Hanuman26年5月UGC种草">Hanuman26年5月UGC种草</td><td style="text-align:right">$1,320.00</td><td style="text-align:right;color:#10b981">87.0%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="HORA26年6月UGC种草">HORA26年6月UGC种草</td><td style="text-align:right">$2,946.00</td><td style="text-align:right;color:#10b981">80.0%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Carton Connection 26年6月UGC铺量">Carton Connection 26年6月UGC铺量</td><td style="text-align:right">$4,800.00</td><td style="text-align:right;color:#10b981">83.3%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Donna Chang26年6月UGC种草">Donna Chang26年6月UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#ef4444">74.5%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Dr.Drop 26年6月UGC铺量（300篇图文）">Dr.Drop 26年6月UGC铺量（300篇图文）</td><td style="text-align:right">$3,550.00</td><td style="text-align:right;color:#ef4444">42.6%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="babybright 200UGC">babybright 200UGC</td><td style="text-align:right">$2,950.00</td><td style="text-align:right;color:#ef4444">51.0%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Asava 26年6月UGC铺量（150篇图文）">Asava 26年6月UGC铺量（150篇图文）</td><td style="text-align:right">$4,500.00</td><td style="text-align:right;color:#10b981">76.1%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="talay bangna 26年7-9月UGC种草（140篇图文+10篇视频）">talay bangna 26年7-9月UGC种草（140篇图文+10篇视频）</td><td style="text-align:right">$4,500.00</td><td style="text-align:right;color:#10b981">80.0%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Buffet Rimnam-250篇UGC">Buffet Rimnam-250篇UGC</td><td style="text-align:right">$5,400.00</td><td style="text-align:right;color:#ef4444">62.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="The Hilltop Krab7-9月160篇UGC">The Hilltop Krab7-9月160篇UGC</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">76.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Reunrom 7月UGC150 图文">Reunrom 7月UGC150 图文</td><td style="text-align:right">$2,650.00</td><td style="text-align:right;color:#ef4444">66.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Magplie room 150篇 UGC">Magplie room 150篇 UGC</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">80.0%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Wipay UGC 200篇图文+5篇视频">Wipay UGC 200篇图文+5篇视频</td><td style="text-align:right">$5,200.00</td><td style="text-align:right;color:#10b981">76.9%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Foong 7月 150篇UGC">Foong 7月 150篇UGC</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">79.5%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Merrezca 260篇UGC">Merrezca 260篇UGC</td><td style="text-align:right">$5,400.00</td><td style="text-align:right;color:#ef4444">72.6%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Karun & Avery Wong 250篇UGC">Karun & Avery Wong 250篇UGC</td><td style="text-align:right">$5,400.00</td><td style="text-align:right;color:#ef4444">73.5%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Hanuman26年8月 110篇UGC">Hanuman26年8月 110篇UGC</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">84.2%</td></tr></tbody>
+            </table>
+        </details>
+    </div>
+    <div class="card">
+        <div class="card-header"><span class="badge">泰国</span><strong>KOL</strong></div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">项目数量</span>
+                <span class="metric-value">1 / 4</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">25.0%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:25.0%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">收入 (Invoice)</span>
+                <span class="metric-value">$1,035.00 / $18,000.00</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">5.8%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:5.8%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric" style="display:flex;align-items:center;gap:12px">
+                <span class="metric-label">利润率</span>
+                <span style="font-size:20px;font-weight:700;color:#10b981">45.7%</span>
+                <span style="font-size:12px;color:#9ca3af">目标 40.0%</span>
+            </div>
+        </div>
+        <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-size:13px;color:#6b7280">项目明细 (1个)</summary>
+            <table style="width:100%;font-size:12px;margin-top:8px;border-collapse:collapse">
+                <thead><tr style="color:#9ca3af;text-align:left">
+                    <th>项目名</th><th style="text-align:right">Invoice</th><th style="text-align:right">利润率</th>
+                </tr></thead>
+                <tbody><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="La Clef Bangkok 5个KOL（4图文+1视频）">La Clef Bangkok 5个KOL（4图文+1视频）</td><td style="text-align:right">$1,035.00</td><td style="text-align:right;color:#10b981">45.7%</td></tr></tbody>
+            </table>
+        </details>
+    </div>
+    <div class="card">
+        <div class="card-header"><span class="badge">泰国</span><strong>点评</strong></div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">项目数量</span>
+                <span class="metric-value">0 / 4</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">0.0%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:0.0%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">收入 (Invoice)</span>
+                <span class="metric-value">$0.00 / $8,800.00</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">0.0%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:0.0%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric" style="display:flex;align-items:center;gap:12px">
+                <span class="metric-label">利润率</span>
+                <span style="font-size:20px;font-weight:700;color:#ef4444">0%</span>
+                <span style="font-size:12px;color:#9ca3af">目标 60.0%</span>
+            </div>
+        </div>
+        <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-size:13px;color:#6b7280">项目明细 (0个)</summary>
+            <table style="width:100%;font-size:12px;margin-top:8px;border-collapse:collapse">
+                <thead><tr style="color:#9ca3af;text-align:left">
+                    <th>项目名</th><th style="text-align:right">Invoice</th><th style="text-align:right">利润率</th>
+                </tr></thead>
+                <tbody></tbody>
+            </table>
+        </details>
+    </div>
+    <div class="card">
+        <div class="card-header"><span class="badge">马来</span><strong>zeekr小红书官号</strong></div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">项目数量</span>
+                <span class="metric-value">2 / 8</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">25.0%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:25.0%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">收入 (Invoice)</span>
+                <span class="metric-value">$10,505.08 / $43,587.00</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">24.1%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:24.1%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric" style="display:flex;align-items:center;gap:12px">
+                <span class="metric-label">利润率</span>
+                <span style="font-size:20px;font-weight:700;color:#ef4444">61.2%</span>
+                <span style="font-size:12px;color:#9ca3af">目标 90.0%</span>
+            </div>
+        </div>
+        <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-size:13px;color:#6b7280">项目明细 (2个)</summary>
+            <table style="width:100%;font-size:12px;margin-top:8px;border-collapse:collapse">
+                <thead><tr style="color:#9ca3af;text-align:left">
+                    <th>项目名</th><th style="text-align:right">Invoice</th><th style="text-align:right">利润率</th>
+                </tr></thead>
+                <tbody><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Zeeker马来西亚小红书账号运营5月份">Zeeker马来西亚小红书账号运营5月份</td><td style="text-align:right">$4,520.52</td><td style="text-align:right;color:#ef4444">9.8%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Zeeker马来西亚小红书账号运营6月份">Zeeker马来西亚小红书账号运营6月份</td><td style="text-align:right">$5,984.56</td><td style="text-align:right;color:#10b981">100.0%</td></tr></tbody>
+            </table>
+        </details>
+    </div>
+    <div class="card">
+        <div class="card-header"><span class="badge">马来</span><strong>KOC</strong></div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">项目数量</span>
+                <span class="metric-value">4 / 3</span>
+                <span style="color:#10b981;font-size:13px;font-weight:600">133.3%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#10b981;height:100%;width:100%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">收入 (Invoice)</span>
+                <span class="metric-value">$23,206.06 / $13,500.00</span>
+                <span style="color:#10b981;font-size:13px;font-weight:600">171.9%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#10b981;height:100%;width:100%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric" style="display:flex;align-items:center;gap:12px">
+                <span class="metric-label">利润率</span>
+                <span style="font-size:20px;font-weight:700;color:#10b981">82.7%</span>
+                <span style="font-size:12px;color:#9ca3af">目标 80.0%</span>
+            </div>
+        </div>
+        <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-size:13px;color:#6b7280">项目明细 (4个)</summary>
+            <table style="width:100%;font-size:12px;margin-top:8px;border-collapse:collapse">
+                <thead><tr style="color:#9ca3af;text-align:left">
+                    <th>项目名</th><th style="text-align:right">Invoice</th><th style="text-align:right">利润率</th>
+                </tr></thead>
+                <tbody><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Infinix  NOTE 60 SERIES 3-5月 UGC种草">Infinix  NOTE 60 SERIES 3-5月 UGC种草</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#ef4444">76.4%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Zeekr马来西亚5-6月UGC种草">Zeekr马来西亚5-6月UGC种草</td><td style="text-align:right">$6,953.03</td><td style="text-align:right;color:#10b981">83.8%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="infinix GT50 Pro 6月UGC种草">infinix GT50 Pro 6月UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#ef4444">77.9%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Zeeker马来西亚小红书UGC 7月170篇">Zeeker马来西亚小红书UGC 7月170篇</td><td style="text-align:right">$6,953.03</td><td style="text-align:right;color:#10b981">88.9%</td></tr></tbody>
+            </table>
+        </details>
+    </div>
+</div>
+<div id="view-type" class="cards-grid" style="display:none">
+
+    <div class="card">
+        <div class="card-header"><strong>KOC</strong></div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">项目数量</span>
+                <span class="metric-value">32 / 43</span>
+                <span style="color:#3b82f6;font-size:13px;font-weight:600">74.4%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#3b82f6;height:100%;width:74.4%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">收入 (Invoice)</span>
+                <span class="metric-value">$147,293.06 / $193,500.00</span>
+                <span style="color:#3b82f6;font-size:13px;font-weight:600">76.1%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#3b82f6;height:100%;width:76.1%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric" style="display:flex;align-items:center;gap:12px">
+                <span class="metric-label">利润率</span>
+                <span style="font-size:20px;font-weight:700;color:#10b981">77.7%</span>
+                <span style="font-size:12px;color:#9ca3af">目标 75.3%</span>
+            </div>
+        </div>
+        <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-size:13px;color:#6b7280">项目明细 (32个)</summary>
+            <table style="width:100%;font-size:12px;margin-top:8px;border-collapse:collapse">
+                <thead><tr style="color:#9ca3af;text-align:left">
+                    <th>项目名</th><th style="text-align:right">Invoice</th><th style="text-align:right">利润率</th>
+                </tr></thead>
+                <tbody><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="bath and bloom brand 1-4月 UGC种草">bath and bloom brand 1-4月 UGC种草</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">82.9%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="MizuMi UV Bright Body Serum Sunscreen3-4月 UGC种草">MizuMi UV Bright Body Serum Sunscreen3-4月 UGC种草</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">79.6%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="MizuMi面部防晒小红书UGC种草">MizuMi面部防晒小红书UGC种草</td><td style="text-align:right">$5,871.00</td><td style="text-align:right;color:#10b981">84.4%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="malai resort 3-5月 UGC种草">malai resort 3-5月 UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#10b981">80.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="c-vitt小红书4月UGC种草">c-vitt小红书4月UGC种草</td><td style="text-align:right">$5,400.00</td><td style="text-align:right;color:#10b981">78.9%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Beautrium brand美妆 4-6月 UGC种草">Beautrium brand美妆 4-6月 UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#10b981">80.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Lamrim4月UGC种草">Lamrim4月UGC种草</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">83.5%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="南星饭店 4-7月 UGC种草">南星饭店 4-7月 UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#10b981">80.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Talay bangna 26年4-6月UGC种草">Talay bangna 26年4-6月UGC种草</td><td style="text-align:right">$4,500.00</td><td style="text-align:right;color:#10b981">81.3%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="BsaB香氛4月UGC种草">BsaB香氛4月UGC种草</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">79.6%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="the summer coffee 4月UGC种草">the summer coffee 4月UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#10b981">81.8%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Hanuman26年5月UGC种草">Hanuman26年5月UGC种草</td><td style="text-align:right">$1,320.00</td><td style="text-align:right;color:#10b981">87.0%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="HORA26年6月UGC种草">HORA26年6月UGC种草</td><td style="text-align:right">$2,946.00</td><td style="text-align:right;color:#10b981">80.0%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Carton Connection 26年6月UGC铺量">Carton Connection 26年6月UGC铺量</td><td style="text-align:right">$4,800.00</td><td style="text-align:right;color:#10b981">83.3%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Donna Chang26年6月UGC种草">Donna Chang26年6月UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#ef4444">74.5%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Dr.Drop 26年6月UGC铺量（300篇图文）">Dr.Drop 26年6月UGC铺量（300篇图文）</td><td style="text-align:right">$3,550.00</td><td style="text-align:right;color:#ef4444">42.6%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="babybright 200UGC">babybright 200UGC</td><td style="text-align:right">$2,950.00</td><td style="text-align:right;color:#ef4444">51.0%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Asava 26年6月UGC铺量（150篇图文）">Asava 26年6月UGC铺量（150篇图文）</td><td style="text-align:right">$4,500.00</td><td style="text-align:right;color:#10b981">76.1%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="talay bangna 26年7-9月UGC种草（140篇图文+10篇视频）">talay bangna 26年7-9月UGC种草（140篇图文+10篇视频）</td><td style="text-align:right">$4,500.00</td><td style="text-align:right;color:#10b981">80.0%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Buffet Rimnam-250篇UGC">Buffet Rimnam-250篇UGC</td><td style="text-align:right">$5,400.00</td><td style="text-align:right;color:#ef4444">62.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="The Hilltop Krab7-9月160篇UGC">The Hilltop Krab7-9月160篇UGC</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">76.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Reunrom 7月UGC150 图文">Reunrom 7月UGC150 图文</td><td style="text-align:right">$2,650.00</td><td style="text-align:right;color:#ef4444">66.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Magplie room 150篇 UGC">Magplie room 150篇 UGC</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">80.0%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Wipay UGC 200篇图文+5篇视频">Wipay UGC 200篇图文+5篇视频</td><td style="text-align:right">$5,200.00</td><td style="text-align:right;color:#10b981">76.9%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Foong 7月 150篇UGC">Foong 7月 150篇UGC</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">79.5%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Merrezca 260篇UGC">Merrezca 260篇UGC</td><td style="text-align:right">$5,400.00</td><td style="text-align:right;color:#ef4444">72.6%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Karun & Avery Wong 250篇UGC">Karun & Avery Wong 250篇UGC</td><td style="text-align:right">$5,400.00</td><td style="text-align:right;color:#ef4444">73.5%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Hanuman26年8月 110篇UGC">Hanuman26年8月 110篇UGC</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">84.2%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Infinix  NOTE 60 SERIES 3-5月 UGC种草">Infinix  NOTE 60 SERIES 3-5月 UGC种草</td><td style="text-align:right">$4,400.00</td><td style="text-align:right;color:#10b981">76.4%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Zeekr马来西亚5-6月UGC种草">Zeekr马来西亚5-6月UGC种草</td><td style="text-align:right">$6,953.03</td><td style="text-align:right;color:#10b981">83.8%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="infinix GT50 Pro 6月UGC种草">infinix GT50 Pro 6月UGC种草</td><td style="text-align:right">$4,900.00</td><td style="text-align:right;color:#10b981">77.9%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Zeeker马来西亚小红书UGC 7月170篇">Zeeker马来西亚小红书UGC 7月170篇</td><td style="text-align:right">$6,953.03</td><td style="text-align:right;color:#10b981">88.9%</td></tr></tbody>
+            </table>
+        </details>
+    </div>
+    <div class="card">
+        <div class="card-header"><strong>KOL</strong></div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">项目数量</span>
+                <span class="metric-value">1 / 4</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">25.0%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:25.0%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">收入 (Invoice)</span>
+                <span class="metric-value">$1,035.00 / $18,000.00</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">5.8%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:5.8%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric" style="display:flex;align-items:center;gap:12px">
+                <span class="metric-label">利润率</span>
+                <span style="font-size:20px;font-weight:700;color:#10b981">45.7%</span>
+                <span style="font-size:12px;color:#9ca3af">目标 40.0%</span>
+            </div>
+        </div>
+        <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-size:13px;color:#6b7280">项目明细 (1个)</summary>
+            <table style="width:100%;font-size:12px;margin-top:8px;border-collapse:collapse">
+                <thead><tr style="color:#9ca3af;text-align:left">
+                    <th>项目名</th><th style="text-align:right">Invoice</th><th style="text-align:right">利润率</th>
+                </tr></thead>
+                <tbody><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="La Clef Bangkok 5个KOL（4图文+1视频）">La Clef Bangkok 5个KOL（4图文+1视频）</td><td style="text-align:right">$1,035.00</td><td style="text-align:right;color:#10b981">45.7%</td></tr></tbody>
+            </table>
+        </details>
+    </div>
+    <div class="card">
+        <div class="card-header"><strong>点评</strong></div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">项目数量</span>
+                <span class="metric-value">0 / 4</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">0.0%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:0.0%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">收入 (Invoice)</span>
+                <span class="metric-value">$0.00 / $8,800.00</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">0.0%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:0.0%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric" style="display:flex;align-items:center;gap:12px">
+                <span class="metric-label">利润率</span>
+                <span style="font-size:20px;font-weight:700;color:#ef4444">0%</span>
+                <span style="font-size:12px;color:#9ca3af">目标 60.0%</span>
+            </div>
+        </div>
+        <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-size:13px;color:#6b7280">项目明细 (0个)</summary>
+            <table style="width:100%;font-size:12px;margin-top:8px;border-collapse:collapse">
+                <thead><tr style="color:#9ca3af;text-align:left">
+                    <th>项目名</th><th style="text-align:right">Invoice</th><th style="text-align:right">利润率</th>
+                </tr></thead>
+                <tbody></tbody>
+            </table>
+        </details>
+    </div>
+    <div class="card">
+        <div class="card-header"><strong>zeekr小红书官号</strong></div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">项目数量</span>
+                <span class="metric-value">2 / 8</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">25.0%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:25.0%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric">
+                <span class="metric-label">收入 (Invoice)</span>
+                <span class="metric-value">$10,505.08 / $43,587.00</span>
+                <span style="color:#f59e0b;font-size:13px;font-weight:600">24.1%</span>
+                <div style="background:#e5e7eb;border-radius:99px;height:14px;width:100%;overflow:hidden"><div style="background:#f59e0b;height:100%;width:24.1%;border-radius:99px;transition:width 0.6s"></div></div>
+            </div>
+        </div>
+        <div class="metric-row">
+            <div class="metric" style="display:flex;align-items:center;gap:12px">
+                <span class="metric-label">利润率</span>
+                <span style="font-size:20px;font-weight:700;color:#ef4444">61.2%</span>
+                <span style="font-size:12px;color:#9ca3af">目标 90.0%</span>
+            </div>
+        </div>
+        <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-size:13px;color:#6b7280">项目明细 (2个)</summary>
+            <table style="width:100%;font-size:12px;margin-top:8px;border-collapse:collapse">
+                <thead><tr style="color:#9ca3af;text-align:left">
+                    <th>项目名</th><th style="text-align:right">Invoice</th><th style="text-align:right">利润率</th>
+                </tr></thead>
+                <tbody><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Zeeker马来西亚小红书账号运营5月份">Zeeker马来西亚小红书账号运营5月份</td><td style="text-align:right">$4,520.52</td><td style="text-align:right;color:#ef4444">9.8%</td></tr><tr><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="Zeeker马来西亚小红书账号运营6月份">Zeeker马来西亚小红书账号运营6月份</td><td style="text-align:right">$5,984.56</td><td style="text-align:right;color:#10b981">100.0%</td></tr></tbody>
+            </table>
+        </details>
+    </div>
+</div>
+
+
+
+<!-- 行政成本 -->
+<h2 class="section-title">行政成本（截止7月底累计 vs 全年预算）<span style="font-size:12px;color:#9ca3af;font-weight:400;margin-left:8px">—— 仅根据年度规划，并非实际产生</span></h2>
+<div class="admin-grid">
+<div class="admin-item"><div class="admin-label">通用-管理层薪酬</div><div class="admin-value">$31,332 <span style="font-size:11px;color:#9ca3af">/ $53,712</span></div><div class="admin-target">12个月 x $4,476/月, 已计7个月</div></div><div class="admin-item"><div class="admin-label">差旅</div><div class="admin-value">$3,500 <span style="font-size:11px;color:#9ca3af">/ $6,000</span></div><div class="admin-target">12个月 x $500/月, 已计7个月</div></div><div class="admin-item"><div class="admin-label">办公室日常</div><div class="admin-value">$3,500 <span style="font-size:11px;color:#9ca3af">/ $6,000</span></div><div class="admin-target">12个月 x $500/月, 已计7个月</div></div><div class="admin-item"><div class="admin-label">财务相关</div><div class="admin-value">$1,400 <span style="font-size:11px;color:#9ca3af">/ $2,400</span></div><div class="admin-target">12个月 x $200/月, 已计7个月</div></div><div class="admin-item"><div class="admin-label">项目奖金</div><div class="admin-value">$0 <span style="font-size:11px;color:#9ca3af">/ $0</span></div><div class="admin-target">5个月 x $0/月, 已计5个月</div></div><div class="admin-item"><div class="admin-label">泰国-人员</div><div class="admin-value">$23,800 <span style="font-size:11px;color:#9ca3af">/ $40,800</span></div><div class="admin-target">12个月 x $3,400/月, 已计7个月</div></div><div class="admin-item"><div class="admin-label">房补</div><div class="admin-value">$4,578 <span style="font-size:11px;color:#9ca3af">/ $7,848</span></div><div class="admin-target">12个月 x $654/月, 已计7个月</div></div><div class="admin-item"><div class="admin-label">马来-人员</div><div class="admin-value">$13,965 <span style="font-size:11px;color:#9ca3af">/ $41,895</span></div><div class="admin-target">9个月 x $4,655/月, 已计3个月</div></div><div class="admin-item"><div class="admin-label">共享办公室</div><div class="admin-value">$0 <span style="font-size:11px;color:#9ca3af">/ $0</span></div><div class="admin-target">9个月 x $0/月, 已计7个月</div></div>
+</div>
+<div style="background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;justify-content:space-between">
+    <span style="font-weight:600">行政累计（7个月）</span>
+    <span style="font-weight:700;font-size:18px">$82,075</span>
+</div>
+<div style="background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;justify-content:space-between;margin-top:8px">
+    <span style="font-weight:600">行政全年预算</span>
+    <span style="font-weight:700;font-size:18px;color:#9ca3af">$158,655</span>
+</div>
+
+<!-- P&L Summary -->
+<h2 class="section-title">年度损益汇总</h2>
+<div style="background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.06)">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+        <tr style="border-bottom:1px solid #e5e7eb"><td style="padding:8px 0;color:#6b7280">业务总收入</td><td style="padding:8px 0;text-align:right;font-weight:600">$158,833.14</td><td style="padding:8px 0;text-align:right;color:#9ca3af">目标 $263,887.00</td></tr>
+        <tr style="border-bottom:1px solid #e5e7eb"><td style="padding:8px 0;color:#6b7280">业务总成本</td><td style="padding:8px 0;text-align:right;font-weight:600">$2,707.36</td><td style="padding:8px 0;text-align:right;color:#9ca3af">目标 $66,378.70</td></tr>
+        <tr style="border-bottom:2px solid #e5e7eb"><td style="padding:8px 0;font-weight:600">业务毛利</td><td style="padding:8px 0;text-align:right;font-weight:700;font-size:16px;color:#10b981">$121,362.50</td><td style="padding:8px 0;text-align:right;color:#9ca3af">目标 $197,508.30</td></tr>
+        <tr style="border-bottom:1px solid #e5e7eb"><td style="padding:8px 0;color:#6b7280">行政成本（7个月累计）</td><td style="padding:8px 0;text-align:right;font-weight:600">$82,075</td><td style="padding:8px 0;text-align:right;color:#9ca3af">全年预算 $158,655</td></tr>
+        <tr style="border-bottom:1px solid #e5e7eb"><td style="padding:12px 0;font-weight:700;font-size:16px">净利润（累计口径）</td><td style="padding:12px 0;text-align:right;font-weight:700;font-size:18px;color:#10b981">$39,287.50</td><td style="padding:12px 0;text-align:right;color:#9ca3af">目标 $38,853.30</td></tr>
+        <tr><td style="padding:8px 0;font-weight:700;font-size:16px">净利润（全年口径）</td><td style="padding:8px 0;text-align:right;font-weight:700;font-size:18px;color:#ef4444">$-37,292.50</td><td style="padding:8px 0;text-align:right;color:#9ca3af">目标 $38,853.30</td></tr>
+    </table>
+</div>
+
+<script>
+if (!sessionStorage.getItem("wellcome_auth")) {
+    window.location.href = "login.html";
+}
+
+function switchView(view) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('view-region').style.display = view === 'region' ? '' : 'none';
+    document.getElementById('view-type').style.display = view === 'type' ? '' : 'none';
+}
+</script>
+</div>
+</body>
+</html>
