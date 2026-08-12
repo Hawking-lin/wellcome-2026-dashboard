@@ -722,12 +722,13 @@ function renderBalanceSheet() {
   var liveWellcomeCNY = 107005.95;
   var liveWellcomeHKD = 9037.12;
   var liveSendeCNY = 64384.49;
+  var liveSendeUSD = liveSendeCNY / usdRate(latest);
 
   document.getElementById("bs-kpi-cards").innerHTML =
     '<div class="kpi-card"><div class="kpi-label">森德二班账户余额</div><div class="kpi-value" style="color:var(--accent)">'+money(sendeBank,latest)+'</div><div class="kpi-sub">原币 ¥'+fmt(balances.sende_erban_cny||0)+' · '+(fo.balance_date_note||monthLabel(latest)+'月初')+'</div></div>'+
     '<div class="kpi-card"><div class="kpi-label">欢迎光临账户余额</div><div class="kpi-value" style="color:var(--accent)">'+money(wellcomeBank,latest)+'</div><div class="kpi-sub">人民币 / 港币 / 美元账户合计 · '+(fo.balance_date_note||monthLabel(latest)+'月初')+'</div></div>'+
-    '<div class="kpi-card"><div class="kpi-label">截止目前 · 账户资金总额</div><div class="kpi-value" style="color:var(--green)">'+money(liveTotalUSD,latest,2)+'</div><div class="kpi-sub">实时余额，由财务单独提供；不替代月初统一口径</div></div>'+
-    '<div class="kpi-card"><div class="kpi-label">截止目前 · 账户余额明细</div><div class="kpi-value" style="font-size:16px;color:var(--accent)">欢迎光临 + 二班</div><div class="kpi-sub">欢迎光临：$'+fmt(liveWellcomeUSD,2)+' · ¥'+fmt(liveWellcomeCNY,2)+' · HK$'+fmt(liveWellcomeHKD,2)+'<br>二班：¥'+fmt(liveSendeCNY,2)+'</div></div>'+
+    '<div class="kpi-card"><div class="kpi-label">森德二班账户余额</div><div class="kpi-value" style="color:var(--green)">'+money(liveSendeUSD,latest,2)+'</div><div class="kpi-sub">原币 ¥'+fmt(liveSendeCNY,2)+' · 截止目前实时余额</div></div>'+
+    '<div class="kpi-card"><div class="kpi-label">欢迎光临账户余额</div><div class="kpi-value" style="color:var(--green)">$'+fmt(liveWellcomeUSD,2)+'</div><div class="kpi-sub">¥'+fmt(liveWellcomeCNY,2)+' · HK$'+fmt(liveWellcomeHKD,2)+' · 截止目前实时余额<br>两账户合计约 $'+fmt(liveTotalUSD,2)+'</div></div>'+
     '<div class="kpi-card"><div class="kpi-label">应收 / 应付</div><div class="kpi-value">'+money(totalAR,latest)+' / '+money(totalAP,latest)+'</div><div class="kpi-sub">应收 '+fo.ar_items.length+'笔 · 应付 '+fo.ap_items.length+'笔 · 逾期应收 '+money(overdueAR,latest)+'</div></div>'+ 
     '<div class="kpi-card"><div class="kpi-label">净营运资金</div><div class="kpi-value" style="color:'+(totalBank+totalAR-totalAP>=0?'var(--green)':'var(--red)')+'">'+money(totalBank+totalAR-totalAP,latest)+'</div><div class="kpi-sub">全部银行余额 + 应收 − 应付</div></div>';
 
