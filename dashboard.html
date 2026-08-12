@@ -222,8 +222,8 @@ var selectedPLMonth = "2026-07";
 var selectedCostMonth = "2026-07";
 
 function loadData() {
-  // v6 refreshes the renamed source workbooks and separates all-cost reporting.
-  var stored = localStorage.getItem("wellcome_finance_v6");
+  // v7 adds the separately maintained real-time bank balance disclosure.
+  var stored = localStorage.getItem("wellcome_finance_v7");
   if (stored) {
     try { DATA = JSON.parse(stored); } catch(e) { DATA = JSON.parse(JSON.stringify(SEED)); }
   } else {
@@ -232,7 +232,7 @@ function loadData() {
   }
 }
 function saveData() {
-  localStorage.setItem("wellcome_finance_v6", JSON.stringify(DATA));
+  localStorage.setItem("wellcome_finance_v7", JSON.stringify(DATA));
   document.getElementById("last-saved").textContent = "已保存 " + new Date().toLocaleTimeString();
 }
 function exportData() {
@@ -715,11 +715,20 @@ function renderBalanceSheet() {
   var totalAR = fo && fo.ar_items ? fo.ar_items.reduce(function(s,x){return s+x.amount},0) : 0;
   var totalAP = fo && fo.ap_items ? fo.ap_items.reduce(function(s,x){return s+x.amount},0) : 0;
   var overdueAR = fo && fo.ar_items ? fo.ar_items.filter(function(x){return x.overdue}).reduce(function(s,x){return s+x.amount},0) : 0;
+  // User-confirmed live balances. These are intentionally separate from the
+  // source workbook's standardised first-of-month balance snapshot.
+  var liveTotalUSD = 43959.87;
+  var liveIcbUSD = 26977.02;
+  var liveIcbCNY = 107005.95;
+  var liveIcbHKD = 9037.12;
+  var liveSendeCNY = 64384.49;
 
   document.getElementById("bs-kpi-cards").innerHTML =
     '<div class="kpi-card"><div class="kpi-label">森德二班账户余额</div><div class="kpi-value" style="color:var(--accent)">'+money(sendeBank,latest)+'</div><div class="kpi-sub">原币 ¥'+fmt(balances.sende_erban_cny||0)+' · '+(fo.balance_date_note||monthLabel(latest)+'月初')+'</div></div>'+
     '<div class="kpi-card"><div class="kpi-label">欢迎光临账户余额</div><div class="kpi-value" style="color:var(--accent)">'+money(wellcomeBank,latest)+'</div><div class="kpi-sub">人民币 / 港币 / 美元账户合计 · '+(fo.balance_date_note||monthLabel(latest)+'月初')+'</div></div>'+
-    '<div class="kpi-card"><div class="kpi-label">应收 / 应付</div><div class="kpi-value">'+money(totalAR,latest)+' / '+money(totalAP,latest)+'</div><div class="kpi-sub">应收 '+fo.ar_items.length+'笔 · 应付 '+fo.ap_items.length+'笔 · 逾期应收 '+money(overdueAR,latest)+'</div></div>'+
+    '<div class="kpi-card"><div class="kpi-label">截止目前 · 账户资金总额</div><div class="kpi-value" style="color:var(--green)">'+money(liveTotalUSD,latest,2)+'</div><div class="kpi-sub">实时余额，由财务单独提供；不替代月初统一口径</div></div>'+
+    '<div class="kpi-card"><div class="kpi-label">截止目前 · 账户余额明细</div><div class="kpi-value" style="font-size:16px;color:var(--accent)">工银亚洲 + 二班工行</div><div class="kpi-sub">工银亚洲：$'+fmt(liveIcbUSD,2)+' · ¥'+fmt(liveIcbCNY,2)+' · HK$'+fmt(liveIcbHKD,2)+'<br>二班工行：¥'+fmt(liveSendeCNY,2)+'</div></div>'+
+    '<div class="kpi-card"><div class="kpi-label">应收 / 应付</div><div class="kpi-value">'+money(totalAR,latest)+' / '+money(totalAP,latest)+'</div><div class="kpi-sub">应收 '+fo.ar_items.length+'笔 · 应付 '+fo.ap_items.length+'笔 · 逾期应收 '+money(overdueAR,latest)+'</div></div>'+ 
     '<div class="kpi-card"><div class="kpi-label">净营运资金</div><div class="kpi-value" style="color:'+(totalBank+totalAR-totalAP>=0?'var(--green)':'var(--red)')+'">'+money(totalBank+totalAR-totalAP,latest)+'</div><div class="kpi-sub">全部银行余额 + 应收 − 应付</div></div>';
 
   // Bank balances chart
