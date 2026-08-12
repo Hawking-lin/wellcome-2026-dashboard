@@ -717,18 +717,18 @@ function renderBalanceSheet() {
   var overdueAR = fo && fo.ar_items ? fo.ar_items.filter(function(x){return x.overdue}).reduce(function(s,x){return s+x.amount},0) : 0;
   // User-confirmed live balances. These are intentionally separate from the
   // source workbook's standardised first-of-month balance snapshot.
-  var liveTotalUSD = 43959.87;
   var liveWellcomeUSD = 26977.02;
   var liveWellcomeCNY = 107005.95;
   var liveWellcomeHKD = 9037.12;
   var liveSendeCNY = 64384.49;
   var liveSendeUSD = liveSendeCNY / usdRate(latest);
+  var liveWellcomeTotalUSD = liveWellcomeUSD + (liveWellcomeCNY / usdRate(latest)) + (liveWellcomeHKD / ((fo && fo.fx_rates && Number(fo.fx_rates.hkd_to_usd)) || 7.7724));
 
   document.getElementById("bs-kpi-cards").innerHTML =
     '<div class="kpi-card"><div class="kpi-label">森德二班账户余额</div><div class="kpi-value" style="color:var(--accent)">'+money(sendeBank,latest)+'</div><div class="kpi-sub">原币 ¥'+fmt(balances.sende_erban_cny||0)+' · '+(fo.balance_date_note||monthLabel(latest)+'月初')+'</div></div>'+
     '<div class="kpi-card"><div class="kpi-label">欢迎光临账户余额</div><div class="kpi-value" style="color:var(--accent)">'+money(wellcomeBank,latest)+'</div><div class="kpi-sub">人民币 / 港币 / 美元账户合计 · '+(fo.balance_date_note||monthLabel(latest)+'月初')+'</div></div>'+
     '<div class="kpi-card"><div class="kpi-label">森德二班账户余额</div><div class="kpi-value" style="color:var(--green)">'+money(liveSendeUSD,latest,2)+'</div><div class="kpi-sub">原币 ¥'+fmt(liveSendeCNY,2)+' · 截止目前实时余额</div></div>'+
-    '<div class="kpi-card"><div class="kpi-label">欢迎光临账户余额</div><div class="kpi-value" style="color:var(--green)">$'+fmt(liveWellcomeUSD,2)+'</div><div class="kpi-sub">¥'+fmt(liveWellcomeCNY,2)+' · HK$'+fmt(liveWellcomeHKD,2)+' · 截止目前实时余额<br>两账户合计约 $'+fmt(liveTotalUSD,2)+'</div></div>'+
+    '<div class="kpi-card"><div class="kpi-label">欢迎光临账户余额</div><div class="kpi-value" style="color:var(--green)">'+money(liveWellcomeTotalUSD,latest,2)+'</div><div class="kpi-sub">美元 $'+fmt(liveWellcomeUSD,2)+' · 人民币 ¥'+fmt(liveWellcomeCNY,2)+' · 港币 HK$'+fmt(liveWellcomeHKD,2)+'<br>截止目前实时余额 · 按标准汇率折算合计</div></div>'+
     '<div class="kpi-card"><div class="kpi-label">应收 / 应付</div><div class="kpi-value">'+money(totalAR,latest)+' / '+money(totalAP,latest)+'</div><div class="kpi-sub">应收 '+fo.ar_items.length+'笔 · 应付 '+fo.ap_items.length+'笔 · 逾期应收 '+money(overdueAR,latest)+'</div></div>'+ 
     '<div class="kpi-card"><div class="kpi-label">净营运资金</div><div class="kpi-value" style="color:'+(totalBank+totalAR-totalAP>=0?'var(--green)':'var(--red)')+'">'+money(totalBank+totalAR-totalAP,latest)+'</div><div class="kpi-sub">全部银行余额 + 应收 − 应付</div></div>';
 
