@@ -381,7 +381,7 @@ function renderOverview() {
   var cc = chartColors();
   // KPIs
   var months = MONTHS;
-  var totalRev = 0, totalCashCost = 0, totalProfit = 0, totalBusinessCost = 0, totalConfirmedRevenue = 0;
+  var totalRev = 0, totalCashCost = 0, totalProfit = 0, totalBusinessCost = 0, totalConfirmedRevenue = 0, confirmedRevenueForProfitMargin = 0;
   months.forEach(function(m) {
     var pl = DATA.monthly[m].profit_loss;
     var costRollup = getCostRollup(m);
@@ -391,16 +391,17 @@ function renderOverview() {
     if (pl && typeof pl.operating_profit === "number") totalProfit += pl.operating_profit;
   });
   (DATA.projects || []).filter(function(project){return projectThroughMonth(project,getLatestMonth());}).forEach(function(project) { totalConfirmedRevenue += Number(project.confirmation_amount || 0); });
+  (DATA.projects || []).filter(function(project){return projectThroughMonth(project,getLatestPLMonth());}).forEach(function(project) { confirmedRevenueForProfitMargin += Number(project.confirmation_amount || 0); });
   var targetRev = DATA.targets.summary.revenue;
   var targetProfit = DATA.targets.summary.profit;
   var targetMargin = DATA.targets.summary.margin;
-  var actualMargin = totalConfirmedRevenue > 0 ? (totalProfit/totalConfirmedRevenue*100) : 0;
+  var actualMargin = confirmedRevenueForProfitMargin > 0 ? (totalProfit/confirmedRevenueForProfitMargin*100) : 0;
 
   document.getElementById("kpi-cards").innerHTML =
     '<div class="kpi-card"><div class="kpi-label">累计收入 (YTD)</div><div class="kpi-value" style="color:var(--accent)">'+money(totalRev)+'</div><div class="kpi-sub">利润表口径 · 截至 '+monthLabel(getLatestPLMonth())+' · 按当月开票金额确认</div></div>' +
     '<div class="kpi-card"><div class="kpi-label">累计收入（以确认函为准）</div><div class="kpi-value" style="color:var(--accent)">'+money(totalConfirmedRevenue)+'</div><div class="kpi-sub">确认函口径 · 截至 '+monthLabel(getLatestMonth())+' · 目标 '+money(targetRev)+' · 达成 '+progressText(targetRev>0?totalConfirmedRevenue/targetRev*100:0)+'</div>'+progressBar(targetRev>0?totalConfirmedRevenue/targetRev*100:0)+'</div>' +
     '<div class="kpi-card"><div class="kpi-label">累计成本支出</div><div class="kpi-value" style="color:' + (totalCashCost>=0?cc.red:cc.green) + '">'+money(totalCashCost)+'</div><div class="kpi-sub">成本明细口径 · 已按月度汇率换算</div></div>' +
-    '<div class="kpi-card"><div class="kpi-label">经营利润率</div><div class="kpi-value" style="color:' + (actualMargin>=targetMargin?cc.green:cc.red) + '">' + actualMargin.toFixed(1) + '%</div><div class="kpi-sub">营业利润 ÷ 累计确认函收入 · 年度目标 ' + targetMargin + '%</div>'+progressBar(actualMargin)+'</div>' +
+    '<div class="kpi-card"><div class="kpi-label">经营利润率</div><div class="kpi-value" style="color:' + (actualMargin>=targetMargin?cc.green:cc.red) + '">' + actualMargin.toFixed(1) + '%</div><div class="kpi-sub">营业利润 ÷ 累计确认函收入 · 同期截至 '+monthLabel(getLatestPLMonth())+' · 年度目标 ' + targetMargin + '%</div>'+progressBar(actualMargin)+'</div>' +
     '<div class="kpi-card"><div class="kpi-label">累计经营利润</div><div class="kpi-value" style="color:' + (totalProfit>=0?cc.green:cc.red) + '">'+money(totalProfit)+'</div><div class="kpi-sub">利润表营业利润 · 目标 '+money(targetProfit)+' · 达成 '+progressText(targetProfit>0?totalProfit/targetProfit*100:0)+'</div>'+progressBar(targetProfit>0?totalProfit/targetProfit*100:0)+'</div>';
 
   var yearlyCost = 0;
